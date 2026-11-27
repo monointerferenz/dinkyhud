@@ -23,8 +23,8 @@ obj.__index = obj
 -- Metadata
 obj.name    = "dinkyhud"
 obj.version = "0.1"
-obj.author  = "monointerferenz <operator@monointerferenz.de>",
-obj.license = "CC0 1.0"
+obj.author  = "fwa <mail@friedrich-pittelkow.de>"
+obj.license = "MIT - https://opensource.org/licenses/MIT"
 
 --- dinkyhud.dinkyBin
 --- Variable
@@ -73,30 +73,26 @@ obj.modeColors = {
 -- Any app not listed here automatically falls back to `:lowercase_name:`
 -- (or `:default:` if the font has no such glyph).
 
+
+
+
 local function loadSketchybarIconMap(path)
     local map, valid = {}, {}
-    local file = io.open(path, "r")
-    if not file then return map, valid end
+    local chunk = loadfile(path)
+    if not chunk then return map, valid end
 
-    local pendingApps = {}
-    for line in file:lines() do
-        for app in line:gmatch('"([^"]+)"') do
-            if not app:match("^:.*:$") then
-                table.insert(pendingApps, app)
-            end
-        end
+    local ok, icons = pcall(chunk)
+    if not ok or type(icons) ~= "table" then
+        return map, valid
+    end
 
-        local ligature = line:match('icon_result="(:[^"]+:)"')
-        if ligature then
-            valid[ligature] = true -- Track every real glyph in the font
-            for _, app in ipairs(pendingApps) do
-                map[app] = ligature
-            end
-            pendingApps = {}
+    for app, ligature in pairs(icons) do
+        if type(app) == "string" and type(ligature) == "string" then
+            map[app] = ligature
+            valid[ligature] = true
         end
     end
 
-    file:close()
     return map, valid
 end
 
@@ -108,7 +104,7 @@ local function layoutBadgeColor(mode, colors)
 end
 
 function obj:_loadIconMap()
-    local path = self.iconMapPath or hs.spoons.resourcePath("icon_map.sh")
+    local path = self.iconMapPath or hs.spoons.resourcePath("icon_map.lua")
     self._appLigatures, self._validLigatures = loadSketchybarIconMap(path)
 end
 

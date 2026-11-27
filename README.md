@@ -24,7 +24,7 @@ cp -R dinkyhud.spoon ~/.hammerspoon/Spoons/
 ln -s "$(pwd)/dinkyhud.spoon" ~/.hammerspoon/Spoons/
 ```
 > [!TIP]
-> You might want to replace the `icon_map.sh` since I'm not always keeping the version in the repository up to date.
+> You might want to replace the `icon_map.lua` since I'm not always keeping the version in the repository up to date.
 ## Usage
 
 ```lua
@@ -50,7 +50,7 @@ Set these between `hs.loadSpoon("dinkyhud")` and `spoon.dinkyhud:start()`:
 | `appFont`        | `sketchybar-app-font`        | Font used for the app icons                               |
 | `position`       | `"bottom"`                   | `"bottom"` (above the Dock) or `"top"` (below menu bar)   |
 | `refreshInterval`| `2`                          | Seconds between automatic refreshes                       |
-| `iconMapPath`    | bundled `icon_map.sh`        | Path to the sketchybar app icon map                       |
+| `iconMapPath`    | bundled `icon_map.lua`       | Path to the sketchybar app icon map                       |
 | `layoutLabels`   | `dwi` / `mst` / `scr`        | Short label per layout (`dwindle`, `master`, `scrolling`) |
 | `modeColors`     | blue / amber / lavender      | Badge colour per dinky mode; `default` is the fallback    |
 
@@ -68,7 +68,7 @@ Set these between `hs.loadSpoon("dinkyhud")` and `spoon.dinkyhud:start()`:
 ```
 dinkyhud.spoon/
 ├── init.lua      # the Spoon itself
-├── icon_map.sh   # sketchybar-app-font ligature map (bundled resource)
+├── icon_map.lua  # sketchybar-app-font ligature map (bundled resource)
 ├── meta.json     # metadata read by hs.loadSpoon (spoon.spoonMeta)
 └── docs.json     # generated console documentation (hs.doc)
 ```
